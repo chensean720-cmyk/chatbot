@@ -302,7 +302,7 @@ async def get_sessions():
 @api_router.get("/sessions/{session_id}/messages")
 async def get_session_messages(session_id: str):
     """Get all messages for a session"""
-    messages = await db.chat_messages.find({"session_id": session_id}).sort("timestamp", 1).to_list(1000)
+    messages = await db.chat_messages.find({"session_id": session_id}, {"_id": 0}).sort("timestamp", 1).to_list(1000)
     return messages
 
 @api_router.delete("/sessions/{session_id}")
