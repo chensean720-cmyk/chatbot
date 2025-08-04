@@ -296,7 +296,7 @@ async def chat_with_bot(message: ChatMessageCreate):
 @api_router.get("/sessions")
 async def get_sessions():
     """Get all chat sessions"""
-    sessions = await db.chat_sessions.find().sort("last_activity", -1).to_list(100)
+    sessions = await db.chat_sessions.find({}, {"_id": 0}).sort("last_activity", -1).to_list(100)
     return sessions
 
 @api_router.get("/sessions/{session_id}/messages")
