@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 import axios from 'axios';
-import Plot from 'react-plotly.js';
 import { v4 as uuidv4 } from 'uuid';
 import { 
   Send, 
@@ -164,15 +163,13 @@ const App = () => {
             <div className="flex-1 bg-white rounded-lg p-3 border">
               <p className="text-gray-800 mb-3">{message.ai_response}</p>
               
-              {/* Render Chart if present */}
+              {/* Chart placeholder - will add back later */}
               {message.data_type === 'chart' && message.chart_data && (
-                <div className="mt-4">
-                  <Plot
-                    data={message.chart_data.data || []}
-                    layout={message.chart_data.layout || {}}
-                    config={{displayModeBar: false}}
-                    className="w-full"
-                  />
+                <div className="mt-4 p-4 bg-gray-100 rounded-lg">
+                  <p className="text-gray-600">📊 Chart data available - Chart rendering will be added soon</p>
+                  <pre className="text-xs text-gray-500 mt-2 overflow-auto">
+                    {JSON.stringify(message.chart_data, null, 2).substring(0, 200)}...
+                  </pre>
                 </div>
               )}
             </div>
