@@ -3,7 +3,7 @@
     "test": "Health Check",
     "success": true,
     "details": "API responding correctly: Odoo Chatbot API Ready",
-    "timestamp": "2025-08-04T08:34:17.310376",
+    "timestamp": "2025-08-04T08:35:43.210115",
     "response_data": {
       "message": "Odoo Chatbot API Ready"
     }
@@ -12,20 +12,20 @@
     "test": "CORS Headers",
     "success": false,
     "details": "CORS headers missing: {'Access-Control-Allow-Origin': None, 'Access-Control-Allow-Methods': None, 'Access-Control-Allow-Headers': None}",
-    "timestamp": "2025-08-04T08:34:17.320855",
+    "timestamp": "2025-08-04T08:35:43.223296",
     "response_data": null
   },
   {
     "test": "Chat Endpoint Basic",
     "success": true,
     "details": "Chat endpoint working, AI response: I'm sorry, I'm having trouble connecting to the AI service right now. Please try again later....",
-    "timestamp": "2025-08-04T08:34:17.334123",
+    "timestamp": "2025-08-04T08:35:43.239577",
     "response_data": {
-      "id": "78202efd-632d-47c5-8dfe-c71acd9ccb06",
-      "session_id": "e3e78d55-5e90-45c6-9d01-03cbfe060f65",
+      "id": "9a5723aa-b6d5-4db4-89df-4c0a37f9b318",
+      "session_id": "6f7f430d-d38e-449e-8e27-e0e916715e04",
       "user_message": "Hello, can you help me with sales data?",
       "ai_response": "I'm sorry, I'm having trouble connecting to the AI service right now. Please try again later.",
-      "timestamp": "2025-08-04T08:34:17.330330",
+      "timestamp": "2025-08-04T08:35:43.235088",
       "data_type": "text",
       "chart_data": null
     }
@@ -34,42 +34,53 @@
     "test": "NLP Query (sales)",
     "success": true,
     "details": "Query processed: 'Show me sales report for this month' -> Response: I'm sorry, I'm having trouble connecting to the AI...",
-    "timestamp": "2025-08-04T08:34:17.343989",
+    "timestamp": "2025-08-04T08:35:43.292522",
     "response_data": null
   },
   {
     "test": "NLP Query (profit)",
     "success": true,
     "details": "Query processed: 'What's our profit margin?' -> Response: I'm sorry, I'm having trouble connecting to the AI...",
-    "timestamp": "2025-08-04T08:34:17.353484",
+    "timestamp": "2025-08-04T08:35:43.304258",
     "response_data": null
   },
   {
     "test": "NLP Query (inventory)",
     "success": true,
     "details": "Query processed: 'Check inventory levels' -> Response: I'm sorry, I'm having trouble connecting to the AI...",
-    "timestamp": "2025-08-04T08:34:17.406079",
+    "timestamp": "2025-08-04T08:35:43.357530",
     "response_data": null
   },
   {
     "test": "NLP Query (custom)",
     "success": true,
     "details": "Query processed: 'Generate a custom business report' -> Response: I'm sorry, I'm having trouble connecting to the AI...",
-    "timestamp": "2025-08-04T08:34:17.458092",
+    "timestamp": "2025-08-04T08:35:43.369421",
     "response_data": null
   },
   {
     "test": "Get Sessions",
-    "success": false,
-    "details": "HTTP 500: Internal Server Error",
-    "timestamp": "2025-08-04T08:34:17.466595",
-    "response_data": null
+    "success": true,
+    "details": "Retrieved 4 sessions",
+    "timestamp": "2025-08-04T08:35:43.419293",
+    "response_data": {
+      "count": 4
+    }
+  },
+  {
+    "test": "Get Session Messages",
+    "success": true,
+    "details": "Retrieved 5 messages for session 6f7f430d...",
+    "timestamp": "2025-08-04T08:35:43.428789",
+    "response_data": {
+      "count": 5
+    }
   },
   {
     "test": "Session Deletion",
     "success": true,
     "details": "Session deleted successfully: Session deleted",
-    "timestamp": "2025-08-04T08:34:17.485710",
+    "timestamp": "2025-08-04T08:35:43.490029",
     "response_data": {
       "message": "Session deleted"
     }
@@ -78,7 +89,7 @@
     "test": "Odoo Connection Test",
     "success": true,
     "details": "Graceful handling of missing credentials: Odoo credentials not configured",
-    "timestamp": "2025-08-04T08:34:17.492931",
+    "timestamp": "2025-08-04T08:35:43.539405",
     "response_data": {
       "status": "error",
       "message": "Odoo credentials not configured"
@@ -88,7 +99,7 @@
     "test": "Sales Report",
     "success": true,
     "details": "Sales report generated with 0 orders",
-    "timestamp": "2025-08-04T08:34:17.540944",
+    "timestamp": "2025-08-04T08:35:43.547396",
     "response_data": {
       "data": [],
       "chart": {},
@@ -102,28 +113,30 @@
     "test": "Error Handling - Invalid Chat Data",
     "success": true,
     "details": "Proper error handling: HTTP 422",
-    "timestamp": "2025-08-04T08:34:17.548526",
+    "timestamp": "2025-08-04T08:35:43.596582",
     "response_data": null
   },
   {
     "test": "Error Handling - Non-existent Session Messages",
     "success": true,
     "details": "Proper error handling: HTTP 200",
-    "timestamp": "2025-08-04T08:34:17.556656",
+    "timestamp": "2025-08-04T08:35:43.606937",
     "response_data": null
   },
   {
     "test": "Error Handling - Invalid Session Deletion",
     "success": true,
     "details": "Proper error handling: HTTP 200",
-    "timestamp": "2025-08-04T08:34:17.605870",
+    "timestamp": "2025-08-04T08:35:43.657748",
     "response_data": null
   },
   {
     "test": "Database Persistence",
-    "success": false,
-    "details": "Could not retrieve messages: HTTP 500",
-    "timestamp": "2025-08-04T08:34:18.625171",
-    "response_data": null
+    "success": true,
+    "details": "Message persisted correctly in MongoDB",
+    "timestamp": "2025-08-04T08:35:44.718626",
+    "response_data": {
+      "message_count": 1
+    }
   }
 ]
