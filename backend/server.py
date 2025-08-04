@@ -220,7 +220,9 @@ async def chat_with_bot(message: ChatMessageCreate):
         session = await db.chat_sessions.find_one({"session_id": message.session_id})
         if not session:
             new_session = ChatSession(session_id=message.session_id, title=message.user_message[:50])
-            await db.chat_sessions.insert_one(new_session.dict())
+            # Insert without _id field to avoid serialization issues
+            session_dict = new_session.dict()
+            await db.chat_sessions.insert_one(session_dict)
         else:
             # Update last activity
             await db.chat_sessions.update_one(
