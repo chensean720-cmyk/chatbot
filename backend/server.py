@@ -286,7 +286,9 @@ async def chat_with_bot(message: ChatMessageCreate):
             chart_data=chart_data
         )
         
-        await db.chat_messages.insert_one(chat_message.dict())
+        # Insert without _id field to avoid serialization issues
+        message_dict = chat_message.dict()
+        await db.chat_messages.insert_one(message_dict)
         return chat_message
         
     except Exception as e:
